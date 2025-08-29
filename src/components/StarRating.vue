@@ -1,28 +1,18 @@
 <!-- components/StarRating.vue -->
 <template>
-  <div class="flex items-center gap-1">
-    <button
-      v-for="star in 5"
-      :key="star"
-      type="button"
-      :disabled="readonly"
-      class="transition-transform duration-150"
+  <div class="flex items-center gap-1 flex-wrap w-24">
+    <button v-for="star in 10" :key="star" type="button" :disabled="readonly" class="transition-transform duration-150 "
       :class="[
         readonly ? 'cursor-default' : 'cursor-pointer hover:scale-110'
-      ]"
-      @mouseenter="!readonly && (hoverRating = star)"
-      @mouseleave="!readonly && (hoverRating = 0)"
-      @click="!readonly && $emit('rating-change', star)"
-    >
-      <Star
-        :class="[
-          starSize,
-          'transition-colors duration-150',
-          star <= (hoverRating || rating || 0)
-            ? 'fill-yellow-400 text-yellow-400'
-            : 'text-muted-foreground'
-        ]"
-      />
+      ]" @mouseenter="!readonly && (hoverRating = star)" @mouseleave="!readonly && (hoverRating = 0)"
+      @click="!readonly && $emit('rating-change', star)">
+      <Star :class="[
+        starSize,
+        'transition-colors duration-150',
+        star <= (hoverRating || rating || 0)
+          ? 'fill-yellow-400 text-yellow-400'
+          : 'text-muted-foreground'
+      ]" />
     </button>
   </div>
 </template>

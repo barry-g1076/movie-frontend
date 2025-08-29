@@ -3,24 +3,24 @@
     <DialogContent class="max-w-2xl">
       <DialogHeader>
         <DialogTitle>{{ movie.title }}</DialogTitle>
-        <DialogDescription>{{ movie.description }}</DialogDescription>
+        <DialogDescription>{{ movie.plot }}</DialogDescription>
       </DialogHeader>
 
       <div class="grid md:grid-cols-2 gap-6">
-        <img :src="movie.posterUrl" class="w-full rounded-lg" />
+        <img :src="movie.poster" class="w-full rounded-lg" />
         <div class="space-y-4">
-          <div class="flex gap-2">
-            <span class="text-sm px-2 py-1 rounded-full bg-primary/10 text-primary">
-              {{ movie.genre }}
+          <div class="flex gap-2 flex-wrap">
+            <span v-for="genre in movie.genres" class="text-sm px-2 py-1 rounded-full bg-primary/10 text-primary"  :key="genre">
+              {{ genre }}
             </span>
-            <span class="text-sm px-2 py-1 rounded-full bg-secondary/10 text-secondary">
-              {{ movie.releaseYear }}
+            <span class="text-sm px-2 py-1 rounded-full bg-secondary text-primary">
+              {{ movie.year }}
             </span>
           </div>
           <div>
             <h4 class="font-medium mb-2">Your Rating</h4>
             <StarRating
-              :rating="movie.rating"
+              :rating="movie.imdbRating"
               @rating-change="$emit('rate', movie.id, $event)"
             />
           </div>
@@ -68,10 +68,10 @@ defineProps({
   movie: { type: Object, required: true },
   collections: { type: Array, default: () => [] }
 })
-defineEmits(['rate', 'toggle-watched', 'add-to-collection', 'close'])
+const emits =defineEmits(['rate', 'toggle-watched', 'add-to-collection', 'close'])
 
 const isOpen = ref(true)
-watch(isOpen, (open) => {
-  if (!open) emit('close')
+watch(isOpen, (open) => {  
+  if (!open) emits('close')
 })
 </script>
