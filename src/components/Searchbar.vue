@@ -115,7 +115,7 @@ defineProps({
 })
 const emits = defineEmits(['update:modelValue', 'select','filterSearch'])
 
-const search = defineModel({ type: String }) // v-model binding
+const search = defineModel({ type: String }) 
 const filters = ref({
   title: "",
   startYear: "",

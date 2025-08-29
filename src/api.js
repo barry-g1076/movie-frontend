@@ -149,3 +149,57 @@ const debounce = (func, delay) => {
     timeoutId = setTimeout(() => func.apply(null, args), delay)
   }
 }
+
+export async function fetchCollections() {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/collections`);
+    return response.data.data || [];
+  } catch (error) {
+    console.error('Failed to fetch collections:', error);
+    throw new Error('Failed to fetch collections');
+  }
+}
+
+export async function createCollection(name) {
+  try {
+    const response = await axios.post(`${API_BASE_URL}/collections`, { name });
+    return response.data.data;
+  } catch (error) {
+    console.error('Failed to create collection:', error);
+    throw new Error('Failed to create collection');
+  }
+}
+
+export async function addMovieToCollection(movieId, collectionId, movie) {
+  try {
+    if(movie && !movieId) {
+      const newMovie = await addUserMovie(movie)
+      movieId = newMovie.id
+    }
+    const response = await axios.post(`${API_BASE_URL}/collections/${collectionId}/add-movie`, { movie_id: movieId });
+    return response.data.data;
+  } catch (error) {
+    console.error('Failed to add movie to collection:', error);
+    throw new Error('Failed to add movie to collection');
+  }
+}
+
+export async function removeMovieFromCollection(movieId, collectionId) {
+  try {
+    const response = await axios.post(`${API_BASE_URL}/collections/${collectionId}/remove-movie`, { movie_id: movieId });
+    return response.data.data;
+  } catch (error) {
+    console.error('Failed to remove movie from collection:', error);
+    throw new Error('Failed to remove movie from collection');
+  }
+}
+
+export async function addUserMovie(movie) {
+  try {
+    const response = await axios.post(`${API_BASE_URL}/user-movies`, movie);
+    return response.data.data;
+  } catch (error) {
+    console.error('Failed to add user movie:', error);
+    throw new Error('Failed to add user movie');
+  }
+}
